@@ -12,8 +12,7 @@ const app = new App({
     app.use(async ({ body, next }) => {
     console.log("Incoming Slack payload:", JSON.stringify(body));
     await next();
-  });
-
+});
     app.event("member_joined_channel" , async ({ event, say }) => {
         console.log("Event received:", {
         eventChannel: event.channel,
@@ -36,13 +35,12 @@ const app = new App({
   ) {
     await say(`OMG DONUTSSS! THANK YOU <@${message.user}>!!!`);
   }
-  
+});
+
     app.command("/ping-sparrow", async ({ command, ack, respond }) => {
       await ack();
       await respond("Sup!");
   });
-
-});
     await app.start(process.env.PORT || 3000);
 
     app.logger.info('Your Slack bot is running!');
