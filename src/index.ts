@@ -39,7 +39,7 @@ const app = new App({
 
     app.command("/ping-sparrow", async ({ command, ack, respond }) => {
       await ack();
-      await respond("Sup!");
+      await respond("Sup! Here to fly Maisy and to be given donuts!");
   });
     await app.start(process.env.PORT || 3000);
 
