@@ -9,6 +9,11 @@ const app = new App({
 });
 
 (async () => {
+    app.use(async ({ body, next }) => {
+    console.log("Incoming Slack payload:", JSON.stringify(body));
+    await next();
+  });
+
     app.event("member_joined_channel" , async ({ event, say }) => {
         console.log("Event received:", {
         eventChannel: event.channel,
