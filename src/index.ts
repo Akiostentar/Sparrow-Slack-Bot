@@ -32,7 +32,7 @@ const app = new App({
     await say(`OMG DONUTSSS! THANK YOU <@${message.user}>!!!`);
   }
   
-      app.command("/ping-sparrow", async ({ ack, respond }) => {
+      app.command("/ping-sparrow", async ({ command, ack, respond }) => {
         await ack();
         await respond("Sup!");
     });
