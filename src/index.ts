@@ -32,10 +32,10 @@ const app = new App({
     await say(`OMG DONUTSSS! THANK YOU <@${message.user}>!!!`);
   }
   
-      app.command("/ping-sparrow", async ({ command, ack, respond }) => {
-        await ack();
-        await respond("Sup!");
-    });
+    app.command("/ping-sparrow", async ({ command, ack, respond }) => {
+      await ack();
+      await respond("Sup!");
+  });
 
 });
     await app.start(process.env.PORT || 3000);
